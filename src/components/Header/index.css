@@ -4,6 +4,9 @@
   align-items: center;
   justify-content: center;
   background-color: #272727;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .nav-menu-mobile-container {

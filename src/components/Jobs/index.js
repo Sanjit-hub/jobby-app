@@ -49,14 +49,30 @@ const salaryRangesList = [
   },
 ]
 
-const profileApiStatusConstants = {
-  initial: 'INITIAL',
-  success: 'SUCCESS',
-  failure: 'FAILURE',
-  inProgress: 'IN_PROGRESS',
-}
+const locationsList = [
+  {
+    label: 'Hyderabad',
+    locationId: 'HYDERABAD',
+  },
+  {
+    label: 'Bangalore',
+    locationId: 'BANGALORE',
+  },
+  {
+    label: 'Chennai',
+    locationId: 'CHENNAI',
+  },
+  {
+    label: 'Delhi',
+    locationId: 'DELHI',
+  },
+  {
+    label: 'Mumbai',
+    locationId: 'MUMBAI',
+  },
+]
 
-const jobsListApiStatusConstants = {
+const apiStatusConstants = {
   initial: 'INITIAL',
   success: 'SUCCESS',
   failure: 'FAILURE',
@@ -67,9 +83,10 @@ class Jobs extends Component {
   state = {
     searchInput: '',
     profileData: {},
-    profileApiStatus: profileApiStatusConstants.initial,
-    jobsListApiStatus: jobsListApiStatusConstants.initial,
+    profileApiStatus: apiStatusConstants.initial,
+    jobsListApiStatus: apiStatusConstants.initial,
     activeEmploymentTypes: [],
+    activeLocations: [],
     activeSalaryRangeId: '',
     jobsDataList: [],
   }
@@ -108,12 +125,26 @@ class Jobs extends Component {
     }
   }
 
+  onSelectLocation = event => {
+    const {activeLocations} = this.state
+    const {value} = event.target
+
+    if (activeLocations.includes(value)) {
+      const updatedList = activeLocations.filter(each => each !== value)
+      this.setState({activeLocations: updatedList})
+    } else {
+      this.setState(prev => ({
+        activeLocations: [...prev.activeLocations, value],
+      }))
+    }
+  }
+
   onSelectSalaryRange = event => {
     this.setState({activeSalaryRangeId: event.target.id}, this.getJobsList)
   }
 
   getProfile = async () => {
-    this.setState({profileApiStatus: profileApiStatusConstants.inProgress})
+    this.setState({profileApiStatus: apiStatusConstants.inProgress})
     const profileApiUrl = 'https://apis.ccbp.in/profile'
     const jwtToken = Cookies.get('jwt_token')
     const options = {
@@ -132,20 +163,19 @@ class Jobs extends Component {
       })
       this.setState({
         profileData: updatedProfileData(fetchProfileData),
-        profileApiStatus: profileApiStatusConstants.success,
+        profileApiStatus: apiStatusConstants.success,
       })
     } else {
-      this.setState({profileApiStatus: profileApiStatusConstants.failure})
+      this.setState({profileApiStatus: apiStatusConstants.failure})
     }
   }
 
   getJobsList = async () => {
-    this.setState({jobsListApiStatus: jobsListApiStatusConstants.inProgress})
+    this.setState({jobsListApiStatus: apiStatusConstants.inProgress})
     const {activeEmploymentTypes, activeSalaryRangeId, searchInput} = this.state
     const jobsApiUrl = `https://apis.ccbp.in/jobs?employment_type=${activeEmploymentTypes.join(
       ',',
     )}&minimum_package=${activeSalaryRangeId}&search=${searchInput}`
-    console.log(jobsApiUrl)
     const jwtToken = Cookies.get('jwt_token')
     const options = {
       headers: {
@@ -168,11 +198,11 @@ class Jobs extends Component {
       }))
       this.setState({
         jobsDataList: formattedJobsData,
-        jobsListApiStatus: jobsListApiStatusConstants.success,
+        jobsListApiStatus: apiStatusConstants.success,
       })
     } else {
       this.setState({
-        jobsListApiStatus: jobsListApiStatusConstants.failure,
+        jobsListApiStatus: apiStatusConstants.failure,
       })
     }
   }
@@ -222,9 +252,26 @@ class Jobs extends Component {
     </ul>
   )
 
-  renderJobsDataList = () => {
-    const {jobsDataList} = this.state
-    return jobsDataList.map(eachJobData => {
+  renderLocations = () => (
+    <ul className="locations-list">
+      {locationsList.map(eachLocation => (
+        <li className="location-item" key={eachLocation.locationId}>
+          <input
+            type="checkbox"
+            id={eachLocation.locationId}
+            value={eachLocation.label}
+            onChange={this.onSelectLocation}
+          />
+          <label className="location-label" htmlFor={eachLocation.locationId}>
+            {eachLocation.label}
+          </label>
+        </li>
+      ))}
+    </ul>
+  )
+
+  renderJobsDataList = filteredJobsList =>
+    filteredJobsList.map(eachJobData => {
       const {
         companyLogoUrl,
         employmentType,
@@ -275,7 +322,6 @@ class Jobs extends Component {
         </Link>
       )
     })
-  }
 
   renderLoadingView = () => (
     <div className="loader-container" data-testid="loader">
@@ -312,11 +358,11 @@ class Jobs extends Component {
   renderProfileView() {
     const {profileApiStatus} = this.state
     switch (profileApiStatus) {
-      case profileApiStatusConstants.success:
+      case apiStatusConstants.success:
         return this.renderProfileData()
-      case profileApiStatusConstants.inProgress:
+      case apiStatusConstants.inProgress:
         return this.renderLoadingView()
-      case profileApiStatusConstants.failure:
+      case apiStatusConstants.failure:
         return this.renderProfileFailure()
       default:
         return null
@@ -338,11 +384,17 @@ class Jobs extends Component {
   )
 
   renderJobsListSuccessView = () => {
-    const {jobsDataList} = this.state
-    if (jobsDataList.length === 0) {
+    const {jobsDataList, activeLocations} = this.state
+    const filteredJobsList =
+      activeLocations.length > 0
+        ? jobsDataList.filter(eachJob =>
+            activeLocations.includes(eachJob.location),
+          )
+        : jobsDataList
+    if (filteredJobsList.length === 0) {
       return this.renderNoJobsView()
     }
-    return this.renderJobsDataList()
+    return this.renderJobsDataList(filteredJobsList)
   }
 
   renderFailureView = () => (
@@ -371,11 +423,11 @@ class Jobs extends Component {
   renderJobsListView() {
     const {jobsListApiStatus} = this.state
     switch (jobsListApiStatus) {
-      case jobsListApiStatusConstants.success:
+      case apiStatusConstants.success:
         return this.renderJobsListSuccessView()
-      case jobsListApiStatusConstants.inProgress:
+      case apiStatusConstants.inProgress:
         return this.renderLoadingView()
-      case jobsListApiStatusConstants.failure:
+      case apiStatusConstants.failure:
         return this.renderFailureView()
       default:
         return null
@@ -419,6 +471,11 @@ class Jobs extends Component {
               <div className="salary-ranges-container">
                 <h1 className="sidebar-heading">Salary Range</h1>
                 {this.renderSalaryRanges()}
+              </div>
+              <hr className="seperator" />
+              <div className="locations-container">
+                <h1 className="sidebar-heading">Locations</h1>
+                {this.renderLocations()}
               </div>
             </div>
             <div className="jobs-list-container">
