@@ -1,0 +1,458 @@
+.job-item-details-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+}
+
+.responsive-job-item-details-container {
+  width: 100%;
+  max-width: 950px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.job-items-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  background-color: #000000;
+  padding: 25px 15px;
+}
+
+.job-details-card {
+  background-color: #272727;
+  border-radius: 15px;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.job-details-card-header {
+  display: flex;
+  align-items: center;
+}
+
+.job-details-company-logo {
+  width: 50px;
+  margin-right: 10px;
+}
+
+.job-details-card-title-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 5px;
+}
+
+.job-details-card-title {
+  font-family: 'Roboto';
+  font-size: 16px;
+  color: #f8fafc;
+  margin-bottom: 15px;
+}
+
+.job-details-card-rating-container {
+  display: flex;
+  align-items: flex-start;
+}
+
+.star-icon {
+  font-size: 16px;
+  color: #fbbf24;
+  margin-right: 5px;
+}
+
+.rating-number {
+  font-family: 'Roboto';
+  font-size: 16px;
+  color: #f8fafc;
+  margin-top: 0;
+}
+
+.job-details-card-info-row-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.job-details-card-info-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.job-details-card-location-container {
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.location-icon {
+  font-size: 16px;
+  color: #f8fafc;
+  margin-right: 5px;
+}
+
+.location-text {
+  font-family: 'Roboto';
+  font-size: 14px;
+  color: #f8fafc;
+}
+
+.job-details-card-employment-type-container {
+  display: flex;
+  align-items: center;
+}
+
+.employment-type-icon {
+  font-size: 16px;
+  color: #f8fafc;
+  margin-right: 5px;
+}
+
+.employment-type-text {
+  font-family: 'Roboto';
+  font-size: 14px;
+  color: #f8fafc;
+}
+
+.job-details-card-seperator {
+  width: 100%;
+  height: 1px;
+  background-color: #b6c5ff;
+  border: none;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.job-details-card-company-website-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.company-website-url {
+  font-family: 'Roboto';
+  font-size: 16px;
+  color: #6366f1;
+  text-decoration: none;
+}
+
+.link-icon {
+  font-size: 10px;
+  margin-left: 3px;
+}
+
+.package-per-annum-text {
+  font-family: 'Roboto';
+  font-size: 16px;
+  color: #f8fafc;
+  flex-grow: 1;
+  text-align: right;
+}
+
+.job-details-card-description-heading {
+  font-family: 'Roboto';
+  font-size: 16px;
+  font-weight: 500;
+  color: #f8fafc;
+}
+
+.job-details-card-description-text {
+  font-family: 'Roboto';
+  font-size: 14px;
+  line-height: 24px;
+  color: #f8fafc;
+}
+
+.job-details-card-skills-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.skills-heading {
+  font-family: 'Roboto';
+  font-size: 16px;
+  font-weight: 500;
+  color: #f8fafc;
+  margin-bottom: 0;
+}
+
+.skills-list {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-left: 0;
+  margin-top: 0;
+}
+
+.skill-item {
+  width: 48%;
+  display: flex;
+  align-items: center;
+  list-style-type: none;
+  margin-top: 25px;
+}
+
+.skill-image {
+  width: 25px;
+  margin-right: 15px;
+}
+
+.skill-name {
+  font-family: 'Roboto';
+  font-size: 16px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.job-details-card-life-at-company-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.life-at-company-heading {
+  font-family: 'Roboto';
+  font-size: 16px;
+  font-weight: 500;
+  color: #f8fafc;
+}
+
+.life-at-company-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.life-at-company-description {
+  font-family: 'Roboto';
+  font-size: 16px;
+  line-height: 24px;
+  color: #f8fafc;
+}
+
+.life-at-company-image {
+  width: 100%;
+}
+
+.similar-jobs-heading {
+  font-family: 'Roboto';
+  font-size: 24px;
+  font-weight: 500;
+  color: #f8fafc;
+}
+
+.similar-jobs-list {
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  padding-left: 0;
+}
+
+.similar-job-item {
+  list-style-type: none;
+  display: flex;
+  width: 100%;
+}
+
+.similar-job-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #272727;
+  border-radius: 15px;
+  padding: 20px 15px;
+  margin-bottom: 20px;
+}
+
+.similar-job-card-header {
+  display: flex;
+  align-items: center;
+}
+
+.similar-job-company-logo {
+  width: 50px;
+  margin-right: 10px;
+}
+
+.similar-job-title-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 5px;
+}
+
+.similar-job-title {
+  font-family: 'Roboto';
+  font-size: 16px;
+  color: #f8fafc;
+  margin-bottom: 15px;
+}
+
+.similar-job-card-rating-container {
+  display: flex;
+  align-items: flex-start;
+}
+
+.similar-job-card-info-row-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.similar-job-card-info-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-flex;
+}
+
+.similar-job-card-location-container {
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.similar-job-card-employment-type-container {
+  display: flex;
+  align-items: center;
+}
+
+.package-per-annum-text {
+  font-family: 'Roboto';
+  font-size: 16px;
+  color: #f8fafc;
+  flex-grow: 1;
+  text-align: right;
+}
+
+.similar-job-card-description-heading {
+  font-family: 'Roboto';
+  font-size: 18px;
+  font-weight: 500;
+  color: #f8fafc;
+}
+
+.similar-job-card-description-text {
+  font-family: 'Roboto';
+  font-size: 14px;
+  line-height: 24px;
+  color: #f8fafc;
+}
+
+.job-details-failure-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+}
+
+.job-details-failure-view-image {
+  width: 100%;
+  max-width: 450px;
+  margin-bottom: 20px;
+}
+
+.job-details-failure-heading {
+  font-family: 'Roboto';
+  font-size: 15px;
+  font-weight: 500;
+  color: #f8fafc;
+  margin-bottom: 10px;
+}
+
+.job-details-failure-description {
+  width: 225px;
+  font-family: 'Roboto';
+  font-size: 15px;
+  line-height: 24px;
+  color: #cbd5e1;
+  text-align: center;
+  margin-top: 0;
+}
+
+.failure-button {
+  width: 90px;
+  height: 35px;
+  font-family: 'Roboto';
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 32px;
+  display: flex;
+  justify-content: center;
+  background-color: #4f46e5;
+  color: #ffffff;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+@media screen and (min-width: 768px) {
+  .job-items-content {
+    padding: 40px;
+  }
+
+  .job-details-card-description-heading {
+    font-size: 20px;
+  }
+
+  .job-details-card-seperator {
+    margin-bottom: 5px;
+  }
+
+  .job-details-card-description-text {
+    font-size: 15px;
+  }
+
+  .skills-heading {
+    font-size: 20px;
+  }
+
+  .skill-item {
+    width: 30%;
+  }
+
+  .life-at-company-content {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .life-at-company-description {
+    width: 65%;
+  }
+
+  .life-at-company-image {
+    width: 32%;
+  }
+
+  .similar-job-item {
+    width: 35%;
+    margin-right: 20px;
+  }
+
+  .job-details-failure-heading {
+    font-size: 35px;
+  }
+
+  .job-details-failure-description {
+    width: 100%;
+    font-size: 12px;
+  }
+}
